@@ -379,48 +379,54 @@
     }
 
   
-/* Unified compact header matching the approved Gallery design */
+/* FINAL SHARED HEADER — identical dimensions and spacing on every page */
 header.topbar{
-  position:sticky!important;top:0!important;z-index:100!important;width:100%!important;
-  height:56px!important;background:#fff!important;border-bottom:1px solid #e6e9ed!important;
+  position:sticky!important;top:0!important;z-index:100!important;
+  width:100%!important;height:56px!important;min-height:56px!important;
+  background:#fff!important;border-bottom:1px solid #e6e9ed!important;
   box-sizing:border-box!important;
 }
 header.topbar>.container.nav{
-  width:min(1220px,calc(100% - 40px))!important;height:55px!important;min-height:55px!important;
-  margin:0 auto!important;padding:0!important;display:flex!important;flex-direction:row!important;
-  align-items:center!important;justify-content:space-between!important;gap:24px!important;
-  box-sizing:border-box!important;
+  width:min(1220px,calc(100% - 40px))!important;
+  height:55px!important;min-height:55px!important;margin:0 auto!important;padding:0!important;
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:space-between!important;gap:20px!important;box-sizing:border-box!important;
 }
 header.topbar .brand{
   display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;
-  margin:0!important;padding:0!important;font-size:20px!important;line-height:1.2!important;
-  font-weight:800!important;letter-spacing:1px!important;white-space:nowrap!important;
+  margin:0!important;padding:0!important;font-family:inherit!important;
+  font-size:20px!important;font-weight:800!important;line-height:1.2!important;
+  letter-spacing:1px!important;white-space:nowrap!important;text-decoration:none!important;
 }
-header.topbar .navlinks,header.topbar .nav-links,
-header.topbar nav[aria-label="Main navigation"],header.topbar div[aria-label="Main navigation"]{
-  display:flex!important;flex:0 0 auto!important;align-items:center!important;
-  justify-content:flex-end!important;gap:26px!important;min-width:0!important;
-  min-height:55px!important;margin:0 0 0 auto!important;padding:0!important;flex-wrap:nowrap!important;
+header.topbar .brand span{color:var(--accent)!important}
+header.topbar .navlinks{
+  display:flex!important;flex:0 0 auto!important;flex-direction:row!important;
+  align-items:center!important;justify-content:flex-end!important;
+  gap:12px!important;min-width:0!important;width:auto!important;
+  min-height:55px!important;margin:0 0 0 auto!important;padding:0!important;
+  flex-wrap:nowrap!important;
 }
-header.topbar [aria-label="Main navigation"] a{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  min-height:36px!important;margin:0!important;padding:8px 9px!important;
-  color:var(--text)!important;font-family:inherit!important;font-size:14px!important;
+header.topbar .navlinks a{
+  display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;
+  justify-content:center!important;min-height:36px!important;width:auto!important;
+  margin:0!important;padding:8px 6px!important;color:var(--text)!important;
+  background:transparent!important;border:0!important;border-radius:8px!important;
+  box-shadow:none!important;font-family:inherit!important;font-size:14px!important;
   font-weight:600!important;line-height:1.2!important;letter-spacing:0!important;
   white-space:nowrap!important;text-decoration:none!important;box-sizing:border-box!important;
 }
-header.topbar [aria-label="Main navigation"] a:hover{color:#167F89!important}
-header.topbar [aria-label="Main navigation"] a.active-page{
-  color:#167F89!important;background:#E4F5F4!important;border:0!important;
-  border-radius:8px!important;box-shadow:none!important;
+header.topbar .navlinks a:hover{color:#167F89!important}
+header.topbar .navlinks a.active-page{
+  color:#167F89!important;background:#E4F5F4!important;
+  border:0!important;border-radius:8px!important;box-shadow:none!important;
 }
-header.topbar .lang-button,header.topbar .lang-btn{
+header.topbar .navlinks .lang-button,header.topbar .navlinks .lang-btn{
   display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;
-  justify-content:center!important;min-height:36px!important;margin:0!important;
-  padding:8px 13px!important;color:#18304f!important;background:#fff!important;
-  border:1px solid #dfe4e8!important;border-radius:10px!important;font-family:inherit!important;
-  font-size:14px!important;font-weight:700!important;line-height:1.2!important;
-  white-space:nowrap!important;cursor:pointer!important;
+  justify-content:center!important;min-height:36px!important;width:auto!important;
+  margin:0!important;padding:8px 13px!important;color:#18304f!important;
+  background:#fff!important;border:1px solid #dfe4e8!important;border-radius:10px!important;
+  font-family:inherit!important;font-size:14px!important;font-weight:700!important;
+  line-height:1.2!important;white-space:nowrap!important;cursor:pointer!important;
 }
 @media(max-width:760px){
   header.topbar{height:auto!important;min-height:56px!important}
@@ -428,16 +434,17 @@ header.topbar .lang-button,header.topbar .lang-btn{
     width:calc(100% - 24px)!important;height:auto!important;min-height:56px!important;
     padding:9px 0!important;flex-direction:column!important;justify-content:center!important;gap:7px!important;
   }
-  header.topbar .navlinks,header.topbar .nav-links,
-  header.topbar nav[aria-label="Main navigation"],header.topbar div[aria-label="Main navigation"]{
+  header.topbar .navlinks{
     width:100%!important;min-height:34px!important;margin:0!important;
     justify-content:center!important;flex-wrap:wrap!important;gap:3px 10px!important;
   }
 }
 @media(max-width:480px){
   header.topbar .brand{font-size:18px!important}
-  header.topbar [aria-label="Main navigation"] a{min-height:32px!important;padding:6px 6px!important;font-size:12px!important}
-  header.topbar .lang-button,header.topbar .lang-btn{min-height:32px!important;padding:6px 9px!important;font-size:12px!important}
+  header.topbar .navlinks a{min-height:32px!important;padding:6px 5px!important;font-size:12px!important}
+  header.topbar .navlinks .lang-button,header.topbar .navlinks .lang-btn{
+    min-height:32px!important;padding:6px 9px!important;font-size:12px!important;
+  }
 }
   </style>
 
