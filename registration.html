@@ -718,7 +718,7 @@
 
 
 <script>
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwtEit-sPtPNhf0030Zzzl3hX-rGgzehp32yE5rHqvaBXwE39cpjTdzTWFeGo1yhUUi/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzcinonwkjpm6w5tXSaCFyj4D_3382vz6vkRuYkP-7_1b9nsAv07TsAg6ANoTbusPgYRQ/exec";
 
 const languageToggle = document.getElementById("languageToggle");
 const registrationForm = document.getElementById("registrationForm");
@@ -800,20 +800,22 @@ registrationForm.addEventListener("submit", async function(event) {
     ? "Submitting your registration..."
     : "আপনার নিবন্ধন জমা হচ্ছে...";
 
-  const formData = new FormData(registrationForm);
-  const params = new URLSearchParams();
-
-  for (const [key, value] of formData.entries()) {
-    if (key !== "website") {
-      params.append(key, value);
-    }
-  }
+  const payload = {
+    fullName: document.getElementById("fullName").value.trim(),
+    age: document.getElementById("age").value,
+    mobile: document.getElementById("mobile").value.trim(),
+    city: document.getElementById("city").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    gender: document.getElementById("gender").value,
+    sessionType: document.getElementById("sessionType").value,
+    goal: document.getElementById("goal").value.trim()
+  };
 
   try {
     await fetch(SCRIPT_URL, {
       method: "POST",
       mode: "no-cors",
-      body: params
+      body: JSON.stringify(payload)
     });
 
     formStatus.className = "success";
